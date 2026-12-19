@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://crackmes.one" />
+        <meta property="og:title" content="fedguy's FedGuy easy crack"/>
+        <meta property="og:image" content="/static/favicons/crackmes-logo.png"/>
+        <meta name="theme-color" content="#9acc14">
+        <link rel="icon" type="image/x-icon" href="/static/favicons/crackmes-logo.png">
+        <link rel="stylesheet" href="/static/css/spectre.min.css">
+        <link rel="stylesheet" href="/static/css/spectre-exp.min.css">
+        <link rel="stylesheet" href="/static/css/spectre-icons.min.css">
+        <link rel="stylesheet" href="/static/css/custom.css">
+        <script src='https://www.google.com/recaptcha/api.js'></script>
+        <title>fedguy's FedGuy easy crack</title>
+        
+<meta property="og:description" content="Pretty simple crackme"/>
+
+    </head>
+    <body>
+        <style>
+            .off-canvas-sidebar.active {
+                transform: translateX(0);
+            }
+            .off-canvas-sidebar.active ~ .off-canvas-overlay {
+                display: block;
+            }
+        </style>
+        <script>
+            function toggleSidebar(id) {
+                var sidebar = document.getElementById(id);
+                if (sidebar) sidebar.classList.add('active');
+            }
+            function closeSidebar() {
+                document.querySelectorAll('.off-canvas-sidebar.active').forEach(function(s) {
+                    s.classList.remove('active');
+                });
+                if (window.location.hash) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+            }
+        </script>
+        <header class="navbar hide-xs">
+    <section class="navbar-section">
+        <h2><a href="/" class="title-navbar">crackmes.one</a></h2>
+    </section>
+    <section class="navbar-center">
+        -
+    </section>
+
+    
+
+<section class="navbar-section">
+    <a href="/search" class="btn btn-link">Search</a>
+    <a href="/latest" class="btn btn-link">Latest</a>
+    <a href="/scoreboard" class="btn btn-link">Scoreboard</a>
+    <a href="/faq" class="btn btn-link">Faq</a>
+    <a href="https://discord.gg/2pPV3yq" class="btn btn-link">Discord</a>
+    <a href="https://blog.crackmes.one/" class="btn btn-link" target="_blank">Blog</a>
+    <a href="https://ctf.crackmes.one/" class="btn btn-link" target="_blank" style="color: #9acc14;">CTF</a>
+    <a href="/login" class="btn btn-link">Login</a>
+    <a href="/register" class="btn btn-link">Register</a>
+</section>
+</header>
+<div class="off-canvas show-xs">
+    <h2 class="text-center"><a href="/" class="title-navbar">crackmes.one</a></h2>
+    <a class="off-canvas-toggle btn btn-primary btn-action" href="#" onclick="toggleSidebar('sidebar-id-guest'); return false;">
+        <i class="icon icon-menu"></i>
+    </a>
+
+    <div id="sidebar-id-guest" class="off-canvas-sidebar">
+        <ul class="nav">
+            <li class="nav"><a href="/search" class="btn btn-link">Search</a>
+            <li class="nav"><a href="/latest" class="btn btn-link">Latest</a></li>
+            <li class="nav"><a href="/scoreboard" class="btn btn-link">Scoreboard</a></li>
+            <li class="nav"><a href="/faq" class="btn btn-link">Faq</a></li>
+            <li class="nav"><a href="https://discord.gg/2pPV3yq" class="btn btn-link">Discord</a></li>
+            <li class="nav"><a href="https://blog.crackmes.one/" class="btn btn-link" target="_blank">Blog</a></li>
+            <li class="nav"><a href="https://ctf.crackmes.one/" class="btn btn-link" target="_blank" style="color: #9acc14;">CTF</a></li>
+            <li class="nav"><a href="/login" class="btn btn-link">Login</a></li>
+            <li class="nav"><a href="/register" class="btn btn-link">Register</a></li>
+        </ul>
+    </div>
+    <a class="off-canvas-overlay" href="#" onclick="closeSidebar(); return false;"></a>
+</div>
+
+        
+            
+        
+        
+<script language="javascript" type="text/javascript">
+    function changeTab1(id1, id2) {
+        document.getElementById(id1).style.display = 'none';
+        document.getElementById(id2).style.display = 'block';
+    }
+
+    function revealSpoiler(id) {
+        var hidden = document.getElementById('spoiler-hidden-' + id);
+        var content = document.getElementById('spoiler-content-' + id);
+        if (hidden && content) {
+            hidden.style.display = 'none';
+            content.style.display = 'inline';
+        }
+    }
+
+    function revealAllSpoilers() {
+        document.querySelectorAll('.spoiler-hidden').forEach(function(el) {
+            el.style.display = 'none';
+        });
+        document.querySelectorAll('[id^="spoiler-content-"]').forEach(function(el) {
+            el.style.display = 'inline';
+        });
+        var btn = document.getElementById('reveal-all-spoilers-btn');
+        if (btn) btn.style.display = 'none';
+    }
+
+    function openModal(id) {
+        var modal = document.getElementById(id);
+        if (modal) {
+            modal.classList.add('active');
+            // The label request dialog keeps no draft between opens: always start
+            // from the crackme's current labels (discard any browser-restored state).
+            if (id === 'modal-labels' && window.resetLabelRequestForm) window.resetLabelRequestForm();
+            var input = modal.querySelector('textarea, input:not([type="hidden"])');
+            if (input) setTimeout(function() { input.focus(); }, 100);
+        }
+    }
+
+    function closeModal() {
+        document.querySelectorAll('.modal.active').forEach(function(m) {
+            m.classList.remove('active');
+        });
+        if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+    }
+
+    // Support direct links with hash (e.g., #modal-comment)
+    document.addEventListener('DOMContentLoaded', function() {
+        var hash = window.location.hash;
+        if (hash && hash.length > 1) {
+            var modalId = hash.substring(1);
+            var modal = document.getElementById(modalId);
+            if (modal && modal.classList.contains('modal')) {
+                openModal(modalId);
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+    });
+</script>
+<style>
+    .spoiler-hidden {
+        background-color: #333;
+        color: #333;
+        padding: 2px 8px;
+        border-radius: 3px;
+        cursor: pointer;
+        user-select: none;
+    }
+    .spoiler-hidden:hover {
+        background-color: #555;
+    }
+    /* @mention autocomplete styles */
+    .mention-dropdown {
+        position: absolute;
+        background: #2a2a2a;
+        border: 1px solid #444;
+        border-radius: 4px;
+        max-height: 150px;
+        overflow-y: auto;
+        z-index: 1000;
+        display: none;
+        min-width: 120px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .mention-dropdown.active {
+        display: block;
+    }
+    .mention-item {
+        padding: 6px 10px;
+        cursor: pointer;
+        color: #ddd;
+    }
+    .mention-item:hover,
+    .mention-item.selected {
+        background: #3a3a3a;
+        color: #fff;
+    }
+    .modal.active {
+        display: flex;
+    }
+    .label-help {
+        display: inline-block;
+        width: 1.1rem;
+        height: 1.1rem;
+        line-height: 1.1rem;
+        text-align: center;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        font-size: 0.7rem;
+        font-weight: bold;
+        margin-left: 4px;
+        text-decoration: none;
+    }
+    .chip.label-chip {
+        background: #9acc14;
+        color: #fff;
+        cursor: pointer;
+        font-size: 95%;
+        height: auto;
+        padding: .25rem .5rem;
+        margin: .15rem .15rem;
+    }
+    .chip.label-chip:hover,
+    .chip.label-chip:focus {
+        background: #86b310;
+        color: #fff;
+        text-decoration: none;
+    }
+</style>
+<div class="container grid-lg wrapper">
+    <h3><a href="/user/fedguy">fedguy</a>'s FedGuy easy crack</h3>
+    <div class="columns panel-background">
+        <div class="column col-3">
+            <p>Author:<br> <a href="/user/fedguy">fedguy</a></p>
+        </div>
+        <div class="column col-3">
+            <p>Language:<br> C/C++</p>
+        </div>
+        <div class="column col-3">
+            <p>Upload:<br> 2025-11-17 06:26</p>
+        </div>
+        <div class="column col-3" style="padding-right: 0rem; text-align: right;">
+            
+            <a href="/download/crackme/691abffc2d267f28f69b7e8a" class="btn active btn-lg btn-download" title="Password: crackmes.one">Download</a>
+        </div>
+
+        <div class="column col-3">
+            <p>Platform:<br>
+            Unix/linux etc.</p>
+        </div>
+        <div class="column col-3">
+            
+            <p>Difficulty:<br> 1.6
+            
+            
+        </div>
+        <div class="column col-3">
+            <p>Quality:<br> 4.7
+            
+        </div>
+        <div class="column col-3">
+            <p>Arch:<br> x86-64</p>
+        </div>
+
+        <div class="column col-3">
+            <p>Downloads:<br> 901</p>
+        </div>
+        <div class="column col-3">
+            <p>Size:<br> 15.44 KB</p>
+        </div>
+        <div class="column col-3">
+            
+            <p>Writeups:<br> 3</p>
+            
+        </div>
+        <div class="column col-3">
+            
+            <p>Comments:<br> 10</p>
+            
+        </div>
+        <div class="column col-12">
+            <div class="divider"></div>
+        </div>
+
+        <div class="column col-12">
+            <p><b>Description</b></p>
+            <p><span style="white-space: pre-line">Pretty simple crackme</span></p>
+            <div class="divider"></div>
+        </div>
+
+        
+
+        
+        <div class="column col-12">
+            <p>
+                <b>Labels</b>
+                <a href="#" class="label-help" title="What are these labels?"
+                   onclick="var b=document.getElementById('labels-help-info'); b.style.display = (b.style.display==='block')?'none':'block'; return false;">?</a>
+            </p>
+            <div id="labels-help-info" style="display:none; font-size: 0.8rem; margin-bottom: 8px; max-width: 640px;" class="text-gray">
+                Labels describe the anti-analysis / obfuscation techniques a crackme uses. Newer crackmes are labeled by
+                their authors on submission. Many older crackmes were labeled automatically by an AI reading their
+                write-ups &amp; comments (the
+                <a href="https://github.com/crackmesone/crackmes-re-dataset" target="_blank" rel="noopener">crackmes-RE dataset</a>), so those labels
+                may be inaccurate or incomplete &mdash; you can request a change.
+                
+                <div style="margin-top: 6px;">
+                    <a href="/login">Log in</a> to request a label change.
+                </div>
+                
+            </div>
+            <div>
+                
+                <span class="text-gray">No labels yet.</span>
+                
+            </div>
+            <div class="divider"></div>
+        </div>
+        
+
+        <div class="column col-4" style="margin-bottom:20px;">
+            <ul class="tab tab-block" style="border-bottom: .05rem solid transparent;">
+                
+                <li class="tab-item">
+                    <a onclick="changeTab1('solutions', 'comments')">Comments (10)</a>
+                </li>
+                <li class="tab-item">
+                    <a onclick="changeTab1('comments', 'solutions')">Writeups (3)</a>
+                </li>
+                
+            </ul>
+        </div>
+
+        
+        <div class="column col-12" id="comments" style="display:none">
+            
+            <p>You must be logged in to post a comment</p>
+            
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/spitfire">spitfire</a> on 2025-11-21 02:27:
+                
+                <span id="spoiler-hidden-691fce292d267f28f69b7f87" class="spoiler-hidden" onclick="revealSpoiler('691fce292d267f28f69b7f87')">[Click to reveal]</span><span id="spoiler-content-691fce292d267f28f69b7f87" style="display: none; white-space: pre-line">Password: chicken
+
+Im just have to decrypt the SHA-256 hash stored in the program. Thanks for the challenge.</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/zukoshi">zukoshi</a> on 2025-11-25 04:04:
+                
+                <span id="spoiler-hidden-69252ab42d267f28f69b80b3" class="spoiler-hidden" onclick="revealSpoiler('69252ab42d267f28f69b80b3')">[Click to reveal]</span><span id="spoiler-content-69252ab42d267f28f69b80b3" style="display: none; white-space: pre-line">Pretty simple, there is a sha-256 hash to decrypt, the password is chicken if you somehow cant figure that one out, thanks for the crackme</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/yatanim">yatanim</a> on 2025-12-10 14:57:
+                <span style="white-space: pre-line">Using ghidra and u will get what u want</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/T4w7eed">T4w7eed</a> on 2025-12-11 22:54:
+                <span style="white-space: pre-line">use strings to find the hashed password</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Net-Zer0">Net-Zer0</a> on 2025-12-14 05:41:
+                <span style="white-space: pre-line">This was actually quite funny I setup hashcat this night for wpa2 and I found it more useful here lol.</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Deemon">Deemon</a> on 2026-01-11 04:20:
+                <span style="white-space: pre-line">Hashcat for a crackme? That&#39;s a first.</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/MezianeAyoub">MezianeAyoub</a> on 2026-01-12 02:12:
+                
+                <span id="spoiler-hidden-696458ab0f8bec68f96634f6" class="spoiler-hidden" onclick="revealSpoiler('696458ab0f8bec68f96634f6')">[Click to reveal]</span><span id="spoiler-content-696458ab0f8bec68f96634f6" style="display: none; white-space: pre-line">well well well</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/chickennn">chickennn</a> on 2026-01-27 13:49:
+                
+                <span id="spoiler-hidden-6978c28585bb6ea94530a153" class="spoiler-hidden" onclick="revealSpoiler('6978c28585bb6ea94530a153')">[Click to reveal]</span><span id="spoiler-content-6978c28585bb6ea94530a153" style="display: none; white-space: pre-line">easy is my name lol
+</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/dgjvbgfyrdgfydjgv">dgjvbgfyrdgfydjgv</a> on 2026-07-13 06:55:
+                
+                <span id="spoiler-hidden-6a548bfa6f511264ea48254a" class="spoiler-hidden" onclick="revealSpoiler('6a548bfa6f511264ea48254a')">[Click to reveal]</span><span id="spoiler-content-6a548bfa6f511264ea48254a" style="display: none; white-space: pre-line">chicken</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Vasco2167">Vasco2167</a> on 2026-07-29 12:10:
+                <span style="white-space: pre-line">Difficulty 1.0
+A buffer overflow being rated lower than this is funny.</span>
+            </div>
+            
+            
+            
+            <div id="reveal-all-spoilers-btn" style="text-align: center; margin-top: 0.5em;">
+                <a href="#" onclick="revealAllSpoilers(); return false;" class="text-gray" style="font-size: 0.8em;">Show all spoilers</a>
+            </div>
+            
+        </div>
+        <div class="column col-12" id="solutions" style="display:none">
+            
+            <p>You must be logged in to submit a writeup</p>
+            
+            <div class="columns">
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/jesus35t">jesus35t</a> on 2025-11-21 11:18:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/69204a952d267f28f69b7f9a">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/xtr0nix">xtr0nix</a> on 2025-12-05 13:07:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6932d9062d267f28f69b8335">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/svidnet">svidnet</a> on 2026-02-03 13:50:<br/><span style="white-space: pre-line">A simple write up for this crackme</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6981fd4183deb66b1402dc32">View</a>
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+
+    
+    <div class="modal" id="modal-comment">
+        <a href="#" onclick="closeModal(); return false;" class="modal-overlay" aria-label="Close"></a>
+        <div class="modal-container">
+            <div class="modal-header">
+                <a href="#" onclick="closeModal(); return false;" class="btn btn-clear float-right" aria-label="Close"></a>
+                <div class="modal-title h5">Write a comment</div>
+            </div>
+            <div class="modal-body">
+                <div class="content">
+                    <p>Share how awesome the crackme was or where you struggle to finish it! Stay polite and do not spoil the solution/flag!</p>
+                    <p>Please keep the comments section English-only.</p>
+                    <form action="/comment/691abffc2d267f28f69b7e8a" method="post">
+                        <input type="hidden" name="csrf_token" value="ImMzMjEzZjc5YzY4YWU5NzFkNTE2ZmZjZTZjZjYzZmQ3YjljZWE1YTYi.ax7jQg.V0ZXE2_NdDRGO-CgvopA8aqLkcI">
+                        <div style="position: relative;">
+                            <textarea name="comment" id="comment" placeholder="Leave a comment... use @username to mention others" style="width: 100%;" rows="5"></textarea>
+                            <div id="mention-dropdown" class="mention-dropdown"></div>
+                        </div>
+                        <label class="form-checkbox" style="margin-top: 10px;">
+                            <input type="checkbox" name="spoiler">
+                            <i class="form-icon"></i> Mark as spoiler (hides content until clicked)
+                        </label>
+                        <input type="submit" class="btn active float-right" value="Post a comment">
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    
+    <div class="modal" id="rate-diff">
+        <a href="#" onclick="closeModal(); return false;" class="modal-overlay" aria-label="Close"></a>
+        <div class="modal-container">
+            <div class="modal-header">
+                <a href="#" onclick="closeModal(); return false;" class="btn btn-clear float-right" aria-label="Close"></a>
+                <div class="modal-title h5">Rate the difficulty</div>
+            </div>
+            <div class="modal-body">
+                <div class="content">
+                    <p>How would you rate the difficulty of this crackme ?</p>
+                    <form action="/crackme/rate-diff/691abffc2d267f28f69b7e8a" method="post">
+                        <input type="hidden" name="csrf_token" value="ImMzMjEzZjc5YzY4YWU5NzFkNTE2ZmZjZTZjZjYzZmQ3YjljZWE1YTYi.ax7jQg.V0ZXE2_NdDRGO-CgvopA8aqLkcI">
+                        <select class="form-select" id="difficulty" name="difficulty" multiple="">
+                            <option value="1">1. Very Easy</option>
+                            <option value="2">2. Easy</option>
+                            <option value="3">3. Medium</option>
+                            <option value="4">4. Hard</option>
+                            <option value="5">5. Very Hard</option>
+                            <option value="6">6. Insane</option>
+                        </select>
+                        <input type="submit" class="btn active float-right" value="Rate!">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+
+<div class="modal" id="rate-qual">
+    <a href="#" onclick="closeModal(); return false;" class="modal-overlay" aria-label="Close"></a>
+    <div class="modal-container">
+        <div class="modal-header">
+            <a href="#" onclick="closeModal(); return false;" class="btn btn-clear float-right" aria-label="Close"></a>
+            <div class="modal-title h5">Rate the quality</div>
+        </div>
+        <div class="modal-body">
+            <div class="content">
+                <p>How would you rate the quality of this crackme ?</p>
+                <form action="/crackme/rate-qual/691abffc2d267f28f69b7e8a" method="post">
+                    <input type="hidden" name="csrf_token" value="ImMzMjEzZjc5YzY4YWU5NzFkNTE2ZmZjZTZjZjYzZmQ3YjljZWE1YTYi.ax7jQg.V0ZXE2_NdDRGO-CgvopA8aqLkcI">
+                    <select class="form-select" id="quality" name="quality" multiple="">
+                        <option value="1">1. Very bad</option>
+                        <option value="2">2. Bad</option>
+                        <option value="3">3. Medium</option>
+                        <option value="4">4. Good</option>
+                        <option value="5">5. Very good</option>
+                        <option value="6">6. Excellent</option>
+                    </select>
+                    <input type="submit" class="btn active float-right" value="Rate!">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+
+<footer class="container grid-lg wrapper" style="margin-top: 30px; text-align: center;">
+    <p>&copy; 2026 crackmes.one</p>
+</footer>
+
+<script>
+(function() {
+    var mentionTargets = ["Deemon", "MezianeAyoub", "Net-Zer0", "T4w7eed", "Vasco2167", "chickennn", "dgjvbgfyrdgfydjgv", "fedguy", "jesus35t", "spitfire", "svidnet", "xtr0nix", "yatanim", "zukoshi"];
+    var currentUser = null;
+    // Filter out current user from mention targets (can't mention yourself)
+    if (currentUser) {
+        mentionTargets = mentionTargets.filter(function(name) {
+            return name !== currentUser;
+        });
+    }
+    var textarea = document.getElementById('comment');
+    var dropdown = document.getElementById('mention-dropdown');
+    if (!textarea || !dropdown || mentionTargets.length === 0) return;
+
+    var selectedIndex = -1;
+    var mentionStart = -1;
+
+    function getCaretCoordinates(element, position) {
+        var div = document.createElement('div');
+        var style = getComputedStyle(element);
+        for (var prop of ['fontFamily', 'fontSize', 'fontWeight', 'wordWrap', 'whiteSpace', 'borderLeftWidth', 'borderTopWidth', 'paddingLeft', 'paddingTop', 'lineHeight']) {
+            div.style[prop] = style[prop];
+        }
+        div.style.position = 'absolute';
+        div.style.visibility = 'hidden';
+        div.style.whiteSpace = 'pre-wrap';
+        div.style.width = element.offsetWidth + 'px';
+        var text = element.value.substring(0, position);
+        div.textContent = text;
+        var span = document.createElement('span');
+        span.textContent = '|';
+        div.appendChild(span);
+        document.body.appendChild(div);
+        var coords = { top: span.offsetTop, left: span.offsetLeft };
+        document.body.removeChild(div);
+        return coords;
+    }
+
+    function showDropdown(filtered, query) {
+        if (filtered.length === 0) {
+            dropdown.classList.remove('active');
+            return;
+        }
+        dropdown.innerHTML = '';
+        filtered.forEach(function(name, i) {
+            var item = document.createElement('div');
+            item.className = 'mention-item' + (i === selectedIndex ? ' selected' : '');
+            item.textContent = '@' + name;
+            item.addEventListener('mousedown', function(e) {
+                e.preventDefault();
+                selectMention(name);
+            });
+            dropdown.appendChild(item);
+        });
+        var coords = getCaretCoordinates(textarea, mentionStart);
+        dropdown.style.top = (coords.top + 20) + 'px';
+        dropdown.style.left = coords.left + 'px';
+        dropdown.classList.add('active');
+    }
+
+    function selectMention(name) {
+        var before = textarea.value.substring(0, mentionStart);
+        var after = textarea.value.substring(textarea.selectionStart);
+        textarea.value = before + '@' + name + ' ' + after;
+        var newPos = mentionStart + name.length + 2;
+        textarea.setSelectionRange(newPos, newPos);
+        dropdown.classList.remove('active');
+        mentionStart = -1;
+        selectedIndex = -1;
+        textarea.focus();
+    }
+
+    function getCurrentMention() {
+        var pos = textarea.selectionStart;
+        var text = textarea.value.substring(0, pos);
+
+        // Find the start of current word (after last whitespace or start)
+        var wordStart = 0;
+        for (var i = text.length - 1; i >= 0; i--) {
+            if (/\s/.test(text[i])) {
+                wordStart = i + 1;
+                break;
+            }
+        }
+
+        // Check if current word starts with @
+        if (text[wordStart] !== '@') return null;
+
+        // Everything after @ is the query
+        var query = text.substring(wordStart + 1);
+        return { start: wordStart, query: query };
+    }
+
+    textarea.addEventListener('input', function() {
+        var mention = getCurrentMention();
+        if (!mention) {
+            dropdown.classList.remove('active');
+            mentionStart = -1;
+            return;
+        }
+        mentionStart = mention.start;
+        var query = mention.query.toLowerCase();
+        var filtered = mentionTargets.filter(function(name) {
+            return name.toLowerCase().indexOf(query) === 0;
+        });
+        selectedIndex = filtered.length > 0 ? 0 : -1;
+        showDropdown(filtered, query);
+    });
+
+    textarea.addEventListener('keydown', function(e) {
+        if (!dropdown.classList.contains('active')) return;
+        var items = dropdown.querySelectorAll('.mention-item');
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            selectedIndex = Math.min(selectedIndex + 1, items.length - 1);
+            items.forEach(function(it, i) { it.classList.toggle('selected', i === selectedIndex); });
+            if (items[selectedIndex]) items[selectedIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            selectedIndex = Math.max(selectedIndex - 1, 0);
+            items.forEach(function(it, i) { it.classList.toggle('selected', i === selectedIndex); });
+            if (items[selectedIndex]) items[selectedIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter' || e.key === 'Tab') {
+            if (selectedIndex >= 0 && items[selectedIndex]) {
+                e.preventDefault();
+                var name = items[selectedIndex].textContent.substring(1);
+                selectMention(name);
+            }
+        } else if (e.key === 'Escape') {
+            dropdown.classList.remove('active');
+            mentionStart = -1;
+        }
+    });
+
+    textarea.addEventListener('blur', function() {
+        setTimeout(function() { dropdown.classList.remove('active'); }, 150);
+    });
+})();
+</script>
+
+        
+    </body>
+</html>

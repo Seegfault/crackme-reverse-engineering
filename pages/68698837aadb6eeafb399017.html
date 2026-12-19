@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://crackmes.one" />
+        <meta property="og:title" content="toasterbirb's argc"/>
+        <meta property="og:image" content="/static/favicons/crackmes-logo.png"/>
+        <meta name="theme-color" content="#9acc14">
+        <link rel="icon" type="image/x-icon" href="/static/favicons/crackmes-logo.png">
+        <link rel="stylesheet" href="/static/css/spectre.min.css">
+        <link rel="stylesheet" href="/static/css/spectre-exp.min.css">
+        <link rel="stylesheet" href="/static/css/spectre-icons.min.css">
+        <link rel="stylesheet" href="/static/css/custom.css">
+        <script src='https://www.google.com/recaptcha/api.js'></script>
+        <title>toasterbirb's argc</title>
+        
+<meta property="og:description" content="Something&#39;s wrong... I can feel it"/>
+
+    </head>
+    <body>
+        <style>
+            .off-canvas-sidebar.active {
+                transform: translateX(0);
+            }
+            .off-canvas-sidebar.active ~ .off-canvas-overlay {
+                display: block;
+            }
+        </style>
+        <script>
+            function toggleSidebar(id) {
+                var sidebar = document.getElementById(id);
+                if (sidebar) sidebar.classList.add('active');
+            }
+            function closeSidebar() {
+                document.querySelectorAll('.off-canvas-sidebar.active').forEach(function(s) {
+                    s.classList.remove('active');
+                });
+                if (window.location.hash) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+            }
+        </script>
+        <header class="navbar hide-xs">
+    <section class="navbar-section">
+        <h2><a href="/" class="title-navbar">crackmes.one</a></h2>
+    </section>
+    <section class="navbar-center">
+        -
+    </section>
+
+    
+
+<section class="navbar-section">
+    <a href="/search" class="btn btn-link">Search</a>
+    <a href="/latest" class="btn btn-link">Latest</a>
+    <a href="/scoreboard" class="btn btn-link">Scoreboard</a>
+    <a href="/faq" class="btn btn-link">Faq</a>
+    <a href="https://discord.gg/2pPV3yq" class="btn btn-link">Discord</a>
+    <a href="https://blog.crackmes.one/" class="btn btn-link" target="_blank">Blog</a>
+    <a href="https://ctf.crackmes.one/" class="btn btn-link" target="_blank" style="color: #9acc14;">CTF</a>
+    <a href="/login" class="btn btn-link">Login</a>
+    <a href="/register" class="btn btn-link">Register</a>
+</section>
+</header>
+<div class="off-canvas show-xs">
+    <h2 class="text-center"><a href="/" class="title-navbar">crackmes.one</a></h2>
+    <a class="off-canvas-toggle btn btn-primary btn-action" href="#" onclick="toggleSidebar('sidebar-id-guest'); return false;">
+        <i class="icon icon-menu"></i>
+    </a>
+
+    <div id="sidebar-id-guest" class="off-canvas-sidebar">
+        <ul class="nav">
+            <li class="nav"><a href="/search" class="btn btn-link">Search</a>
+            <li class="nav"><a href="/latest" class="btn btn-link">Latest</a></li>
+            <li class="nav"><a href="/scoreboard" class="btn btn-link">Scoreboard</a></li>
+            <li class="nav"><a href="/faq" class="btn btn-link">Faq</a></li>
+            <li class="nav"><a href="https://discord.gg/2pPV3yq" class="btn btn-link">Discord</a></li>
+            <li class="nav"><a href="https://blog.crackmes.one/" class="btn btn-link" target="_blank">Blog</a></li>
+            <li class="nav"><a href="https://ctf.crackmes.one/" class="btn btn-link" target="_blank" style="color: #9acc14;">CTF</a></li>
+            <li class="nav"><a href="/login" class="btn btn-link">Login</a></li>
+            <li class="nav"><a href="/register" class="btn btn-link">Register</a></li>
+        </ul>
+    </div>
+    <a class="off-canvas-overlay" href="#" onclick="closeSidebar(); return false;"></a>
+</div>
+
+        
+            
+        
+        
+<script language="javascript" type="text/javascript">
+    function changeTab1(id1, id2) {
+        document.getElementById(id1).style.display = 'none';
+        document.getElementById(id2).style.display = 'block';
+    }
+
+    function revealSpoiler(id) {
+        var hidden = document.getElementById('spoiler-hidden-' + id);
+        var content = document.getElementById('spoiler-content-' + id);
+        if (hidden && content) {
+            hidden.style.display = 'none';
+            content.style.display = 'inline';
+        }
+    }
+
+    function revealAllSpoilers() {
+        document.querySelectorAll('.spoiler-hidden').forEach(function(el) {
+            el.style.display = 'none';
+        });
+        document.querySelectorAll('[id^="spoiler-content-"]').forEach(function(el) {
+            el.style.display = 'inline';
+        });
+        var btn = document.getElementById('reveal-all-spoilers-btn');
+        if (btn) btn.style.display = 'none';
+    }
+
+    function openModal(id) {
+        var modal = document.getElementById(id);
+        if (modal) {
+            modal.classList.add('active');
+            // The label request dialog keeps no draft between opens: always start
+            // from the crackme's current labels (discard any browser-restored state).
+            if (id === 'modal-labels' && window.resetLabelRequestForm) window.resetLabelRequestForm();
+            var input = modal.querySelector('textarea, input:not([type="hidden"])');
+            if (input) setTimeout(function() { input.focus(); }, 100);
+        }
+    }
+
+    function closeModal() {
+        document.querySelectorAll('.modal.active').forEach(function(m) {
+            m.classList.remove('active');
+        });
+        if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+    }
+
+    // Support direct links with hash (e.g., #modal-comment)
+    document.addEventListener('DOMContentLoaded', function() {
+        var hash = window.location.hash;
+        if (hash && hash.length > 1) {
+            var modalId = hash.substring(1);
+            var modal = document.getElementById(modalId);
+            if (modal && modal.classList.contains('modal')) {
+                openModal(modalId);
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+    });
+</script>
+<style>
+    .spoiler-hidden {
+        background-color: #333;
+        color: #333;
+        padding: 2px 8px;
+        border-radius: 3px;
+        cursor: pointer;
+        user-select: none;
+    }
+    .spoiler-hidden:hover {
+        background-color: #555;
+    }
+    /* @mention autocomplete styles */
+    .mention-dropdown {
+        position: absolute;
+        background: #2a2a2a;
+        border: 1px solid #444;
+        border-radius: 4px;
+        max-height: 150px;
+        overflow-y: auto;
+        z-index: 1000;
+        display: none;
+        min-width: 120px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .mention-dropdown.active {
+        display: block;
+    }
+    .mention-item {
+        padding: 6px 10px;
+        cursor: pointer;
+        color: #ddd;
+    }
+    .mention-item:hover,
+    .mention-item.selected {
+        background: #3a3a3a;
+        color: #fff;
+    }
+    .modal.active {
+        display: flex;
+    }
+    .label-help {
+        display: inline-block;
+        width: 1.1rem;
+        height: 1.1rem;
+        line-height: 1.1rem;
+        text-align: center;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        font-size: 0.7rem;
+        font-weight: bold;
+        margin-left: 4px;
+        text-decoration: none;
+    }
+    .chip.label-chip {
+        background: #9acc14;
+        color: #fff;
+        cursor: pointer;
+        font-size: 95%;
+        height: auto;
+        padding: .25rem .5rem;
+        margin: .15rem .15rem;
+    }
+    .chip.label-chip:hover,
+    .chip.label-chip:focus {
+        background: #86b310;
+        color: #fff;
+        text-decoration: none;
+    }
+</style>
+<div class="container grid-lg wrapper">
+    <h3><a href="/user/toasterbirb">toasterbirb</a>'s argc</h3>
+    <div class="columns panel-background">
+        <div class="column col-3">
+            <p>Author:<br> <a href="/user/toasterbirb">toasterbirb</a></p>
+        </div>
+        <div class="column col-3">
+            <p>Language:<br> C/C++</p>
+        </div>
+        <div class="column col-3">
+            <p>Upload:<br> 2025-07-05 20:16</p>
+        </div>
+        <div class="column col-3" style="padding-right: 0rem; text-align: right;">
+            
+            <a href="/download/crackme/68698837aadb6eeafb399017" class="btn active btn-lg btn-download" title="Password: crackmes.one">Download</a>
+        </div>
+
+        <div class="column col-3">
+            <p>Platform:<br>
+            Unix/linux etc.</p>
+        </div>
+        <div class="column col-3">
+            
+            <p>Difficulty:<br> 1.5
+            
+            
+        </div>
+        <div class="column col-3">
+            <p>Quality:<br> 4.5
+            
+        </div>
+        <div class="column col-3">
+            <p>Arch:<br> x86-64</p>
+        </div>
+
+        <div class="column col-3">
+            <p>Downloads:<br> 568</p>
+        </div>
+        <div class="column col-3">
+            <p>Size:<br> 18.17 KB</p>
+        </div>
+        <div class="column col-3">
+            
+            <p>Writeups:<br> 3</p>
+            
+        </div>
+        <div class="column col-3">
+            
+            <p>Comments:<br> 9</p>
+            
+        </div>
+        <div class="column col-12">
+            <div class="divider"></div>
+        </div>
+
+        <div class="column col-12">
+            <p><b>Description</b></p>
+            <p><span style="white-space: pre-line">Something&#39;s wrong... I can feel it</span></p>
+            <div class="divider"></div>
+        </div>
+
+        
+
+        
+        <div class="column col-12">
+            <p>
+                <b>Labels</b>
+                <a href="#" class="label-help" title="What are these labels?"
+                   onclick="var b=document.getElementById('labels-help-info'); b.style.display = (b.style.display==='block')?'none':'block'; return false;">?</a>
+            </p>
+            <div id="labels-help-info" style="display:none; font-size: 0.8rem; margin-bottom: 8px; max-width: 640px;" class="text-gray">
+                Labels describe the anti-analysis / obfuscation techniques a crackme uses. Newer crackmes are labeled by
+                their authors on submission. Many older crackmes were labeled automatically by an AI reading their
+                write-ups &amp; comments (the
+                <a href="https://github.com/crackmesone/crackmes-re-dataset" target="_blank" rel="noopener">crackmes-RE dataset</a>), so those labels
+                may be inaccurate or incomplete &mdash; you can request a change.
+                
+                <div style="margin-top: 6px;">
+                    <a href="/login">Log in</a> to request a label change.
+                </div>
+                
+            </div>
+            <div>
+                
+                <span class="text-gray">No labels yet.</span>
+                
+            </div>
+            <div class="divider"></div>
+        </div>
+        
+
+        <div class="column col-4" style="margin-bottom:20px;">
+            <ul class="tab tab-block" style="border-bottom: .05rem solid transparent;">
+                
+                <li class="tab-item">
+                    <a onclick="changeTab1('solutions', 'comments')">Comments (9)</a>
+                </li>
+                <li class="tab-item">
+                    <a onclick="changeTab1('comments', 'solutions')">Writeups (3)</a>
+                </li>
+                
+            </ul>
+        </div>
+
+        
+        <div class="column col-12" id="comments" style="display:none">
+            
+            <p>You must be logged in to post a comment</p>
+            
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Boozy">Boozy</a> on 2025-07-06 13:57:
+                <span style="white-space: pre-line">so in _start u can see the param&#39;s thats being passed to main is under going 1(so if x its passed as x/2) so when u pass ./argc x x,u are correct but not correct as in main the first param is being compared to 3(param_1==3) so,u either have to patch so param_1 == 1 or remove the  1.hope it helps :) </span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Ja4V8s28Ck">Ja4V8s28Ck</a> on 2025-07-06 14:17:
+                <span style="white-space: pre-line"><a href="/user/Boozy">@Boozy</a>, You are right the argument count is cut in half during the `cmp`, So &#39;./argc deadbeef deadbeef deadbeef deadbeef deadbeef deadbeef&#39; will work, but my question is why is the argument halved, I dont see any line of code that explain this behavior, So did you find any reason??</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/subham">subham</a> on 2025-07-06 14:31:
+                <span style="white-space: pre-line">Help me , I am so confused !! it simply asks for 3 args I did ./argc hello hello doesn&#39;t it should be 3 ? Then i patched the je to jmp and still i am stuck at please provide valid args !</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Ja4V8s28Ck">Ja4V8s28Ck</a> on 2025-07-06 15:15:
+                <span style="white-space: pre-line"><a href="/user/subham">@subham</a>, There are 2 ways to solve this
+1. Giving the proper number of arguments
+2. Patching
+So if you properly patch, it will definitely work.</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Boozy">Boozy</a> on 2025-07-07 04:36:
+                <span style="white-space: pre-line"><a href="/user/Ja48s28Ck">@Ja48s28Ck</a> it haves the number of arguments becaus in the _start function,the func which calls the main along with the arguments does a right shift by 1 on the first parameter which is basically dividing by 2,the first parameter holds the value of number of arguments entered</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/mabdelou">mabdelou</a> on 2025-07-20 14:01:
+                <span style="white-space: pre-line">as Boozy says. the argc are getting dividing by 2 in _start lable exactly at &#34;10e1: d0 e8 shr al, 1&#34; which means shift al by 1 or in another word dividing by 2. so to solve the issue you need to pass the five or six parameters which will be later dividing by two to be 3 before pass to main function. or you just simply change &#34;d0 e8&#34; from the argc binary in line &#34;10e1&#34; or &#34;10e0&#34; to &#34;04 00&#34; which mean add al, 0 this just overrid the shifting logic and do logic that do nothing. so by that we can now run ./argc 1 1 and it will work just fine. i hope you find my explaining usefull.</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/chai_homack">chai_homack</a> on 2025-08-02 19:38:
+                
+                <span id="spoiler-hidden-688e692c8fac2855fe6fb2be" class="spoiler-hidden" onclick="revealSpoiler('688e692c8fac2855fe6fb2be')">[Click to reveal]</span><span id="spoiler-content-688e692c8fac2855fe6fb2be" style="display: none; white-space: pre-line">ghidra says: __libc_start_main(main,in_stack_00000000  1,&amp;amp;stack0x00000008,0,0); but normally it should be without  1, so crackme wants 6 args cuz 110  1 = 011 = 3 [chai@archlinux ~]$ ./argc huh huh 4 5 6correct! (˶ᵔ ᵕ ᵔ˶)[chai@archlinux ~]$</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Elyrial">Elyrial</a> on 2025-10-05 16:34:
+                <span style="white-space: pre-line">Just wanted to test how many arguments i needed, solved it by accident...
+
+elyrial@fedora:~/Downloads$ ./argc
+please try again and make sure to give the correct amount of arguments („ᵕᴗᵕ„)
+elyrial@fedora:~/Downloads$ ./argc 1
+please try again and make sure to give the correct amount of arguments („ᵕᴗᵕ„)
+elyrial@fedora:~/Downloads$ ./argc 1 1
+please try again and make sure to give the correct amount of arguments („ᵕᴗᵕ„)
+elyrial@fedora:~/Downloads$ ./argc 1 1 1
+please try again and make sure to give the correct amount of arguments („ᵕᴗᵕ„)
+elyrial@fedora:~/Downloads$ ./argc 1 1 1 1
+please try again and make sure to give the correct amount of arguments („ᵕᴗᵕ„)
+elyrial@fedora:~/Downloads$ ./argc 1 1 1 1 1
+correct! (˶ᵔ ᵕ ᵔ˶)</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/dgjvbgfyrdgfydjgv">dgjvbgfyrdgfydjgv</a> on 2026-07-14 09:03:
+                
+                <span id="spoiler-hidden-6a55fb6a6f511264ea482568" class="spoiler-hidden" onclick="revealSpoiler('6a55fb6a6f511264ea482568')">[Click to reveal]</span><span id="spoiler-content-6a55fb6a6f511264ea482568" style="display: none; white-space: pre-line">$ ./argc x x x x x  
+correct! (˶ᵔ ᵕ ᵔ˶)</span>
+            </div>
+            
+            
+            
+            <div id="reveal-all-spoilers-btn" style="text-align: center; margin-top: 0.5em;">
+                <a href="#" onclick="revealAllSpoilers(); return false;" class="text-gray" style="font-size: 0.8em;">Show all spoilers</a>
+            </div>
+            
+        </div>
+        <div class="column col-12" id="solutions" style="display:none">
+            
+            <p>You must be logged in to submit a writeup</p>
+            
+            <div class="columns">
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/stefa9">stefa9</a> on 2025-12-23 20:43:<br/><span style="white-space: pre-line">spoiler: ⁶🤷⁷</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/694afedf0c16072f40f5a37f">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/Azazel_">Azazel_</a> on 2026-08-04 12:00:<br/><span style="white-space: pre-line">&amp;gt; The program halves `argc`, so I used `./argc A A B C D` to meet the check. Then I set `argv[1] == argv[2]` to pass `strcmp` and get the flag.</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6a71d44e91dca16886160bd2">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/zeroflag">zeroflag</a> on 2026-09-22 18:25:<br/><span style="white-space: pre-line">GDB/GEF solution tracing a modified argc through _start, argv handling and strcmp validation. Step-by-step walkthrough included.</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6ab2c7fd2e6320527a3358b3">View</a>
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+
+    
+    <div class="modal" id="modal-comment">
+        <a href="#" onclick="closeModal(); return false;" class="modal-overlay" aria-label="Close"></a>
+        <div class="modal-container">
+            <div class="modal-header">
+                <a href="#" onclick="closeModal(); return false;" class="btn btn-clear float-right" aria-label="Close"></a>
+                <div class="modal-title h5">Write a comment</div>
+            </div>
+            <div class="modal-body">
+                <div class="content">
+                    <p>Share how awesome the crackme was or where you struggle to finish it! Stay polite and do not spoil the solution/flag!</p>
+                    <p>Please keep the comments section English-only.</p>
+                    <form action="/comment/68698837aadb6eeafb399017" method="post">
+                        <input type="hidden" name="csrf_token" value="ImI4Yzg3YTI4ODA3Y2VjZTA1MWIwZDVlZWJhMjk4ZmIzNWMwYzAwYmYi.ax7jQA.0DN-MU3Hy9snOm8yBbW-SD8Aka8">
+                        <div style="position: relative;">
+                            <textarea name="comment" id="comment" placeholder="Leave a comment... use @username to mention others" style="width: 100%;" rows="5"></textarea>
+                            <div id="mention-dropdown" class="mention-dropdown"></div>
+                        </div>
+                        <label class="form-checkbox" style="margin-top: 10px;">
+                            <input type="checkbox" name="spoiler">
+                            <i class="form-icon"></i> Mark as spoiler (hides content until clicked)
+                        </label>
+                        <input type="submit" class="btn active float-right" value="Post a comment">
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    
+    <div class="modal" id="rate-diff">
+        <a href="#" onclick="closeModal(); return false;" class="modal-overlay" aria-label="Close"></a>
+        <div class="modal-container">
+            <div class="modal-header">
+                <a href="#" onclick="closeModal(); return false;" class="btn btn-clear float-right" aria-label="Close"></a>
+                <div class="modal-title h5">Rate the difficulty</div>
+            </div>
+            <div class="modal-body">
+                <div class="content">
+                    <p>How would you rate the difficulty of this crackme ?</p>
+                    <form action="/crackme/rate-diff/68698837aadb6eeafb399017" method="post">
+                        <input type="hidden" name="csrf_token" value="ImI4Yzg3YTI4ODA3Y2VjZTA1MWIwZDVlZWJhMjk4ZmIzNWMwYzAwYmYi.ax7jQA.0DN-MU3Hy9snOm8yBbW-SD8Aka8">
+                        <select class="form-select" id="difficulty" name="difficulty" multiple="">
+                            <option value="1">1. Very Easy</option>
+                            <option value="2">2. Easy</option>
+                            <option value="3">3. Medium</option>
+                            <option value="4">4. Hard</option>
+                            <option value="5">5. Very Hard</option>
+                            <option value="6">6. Insane</option>
+                        </select>
+                        <input type="submit" class="btn active float-right" value="Rate!">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+
+<div class="modal" id="rate-qual">
+    <a href="#" onclick="closeModal(); return false;" class="modal-overlay" aria-label="Close"></a>
+    <div class="modal-container">
+        <div class="modal-header">
+            <a href="#" onclick="closeModal(); return false;" class="btn btn-clear float-right" aria-label="Close"></a>
+            <div class="modal-title h5">Rate the quality</div>
+        </div>
+        <div class="modal-body">
+            <div class="content">
+                <p>How would you rate the quality of this crackme ?</p>
+                <form action="/crackme/rate-qual/68698837aadb6eeafb399017" method="post">
+                    <input type="hidden" name="csrf_token" value="ImI4Yzg3YTI4ODA3Y2VjZTA1MWIwZDVlZWJhMjk4ZmIzNWMwYzAwYmYi.ax7jQA.0DN-MU3Hy9snOm8yBbW-SD8Aka8">
+                    <select class="form-select" id="quality" name="quality" multiple="">
+                        <option value="1">1. Very bad</option>
+                        <option value="2">2. Bad</option>
+                        <option value="3">3. Medium</option>
+                        <option value="4">4. Good</option>
+                        <option value="5">5. Very good</option>
+                        <option value="6">6. Excellent</option>
+                    </select>
+                    <input type="submit" class="btn active float-right" value="Rate!">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+
+<footer class="container grid-lg wrapper" style="margin-top: 30px; text-align: center;">
+    <p>&copy; 2026 crackmes.one</p>
+</footer>
+
+<script>
+(function() {
+    var mentionTargets = ["Azazel_", "Boozy", "Elyrial", "Ja4V8s28Ck", "chai_homack", "dgjvbgfyrdgfydjgv", "mabdelou", "stefa9", "subham", "toasterbirb", "zeroflag"];
+    var currentUser = null;
+    // Filter out current user from mention targets (can't mention yourself)
+    if (currentUser) {
+        mentionTargets = mentionTargets.filter(function(name) {
+            return name !== currentUser;
+        });
+    }
+    var textarea = document.getElementById('comment');
+    var dropdown = document.getElementById('mention-dropdown');
+    if (!textarea || !dropdown || mentionTargets.length === 0) return;
+
+    var selectedIndex = -1;
+    var mentionStart = -1;
+
+    function getCaretCoordinates(element, position) {
+        var div = document.createElement('div');
+        var style = getComputedStyle(element);
+        for (var prop of ['fontFamily', 'fontSize', 'fontWeight', 'wordWrap', 'whiteSpace', 'borderLeftWidth', 'borderTopWidth', 'paddingLeft', 'paddingTop', 'lineHeight']) {
+            div.style[prop] = style[prop];
+        }
+        div.style.position = 'absolute';
+        div.style.visibility = 'hidden';
+        div.style.whiteSpace = 'pre-wrap';
+        div.style.width = element.offsetWidth + 'px';
+        var text = element.value.substring(0, position);
+        div.textContent = text;
+        var span = document.createElement('span');
+        span.textContent = '|';
+        div.appendChild(span);
+        document.body.appendChild(div);
+        var coords = { top: span.offsetTop, left: span.offsetLeft };
+        document.body.removeChild(div);
+        return coords;
+    }
+
+    function showDropdown(filtered, query) {
+        if (filtered.length === 0) {
+            dropdown.classList.remove('active');
+            return;
+        }
+        dropdown.innerHTML = '';
+        filtered.forEach(function(name, i) {
+            var item = document.createElement('div');
+            item.className = 'mention-item' + (i === selectedIndex ? ' selected' : '');
+            item.textContent = '@' + name;
+            item.addEventListener('mousedown', function(e) {
+                e.preventDefault();
+                selectMention(name);
+            });
+            dropdown.appendChild(item);
+        });
+        var coords = getCaretCoordinates(textarea, mentionStart);
+        dropdown.style.top = (coords.top + 20) + 'px';
+        dropdown.style.left = coords.left + 'px';
+        dropdown.classList.add('active');
+    }
+
+    function selectMention(name) {
+        var before = textarea.value.substring(0, mentionStart);
+        var after = textarea.value.substring(textarea.selectionStart);
+        textarea.value = before + '@' + name + ' ' + after;
+        var newPos = mentionStart + name.length + 2;
+        textarea.setSelectionRange(newPos, newPos);
+        dropdown.classList.remove('active');
+        mentionStart = -1;
+        selectedIndex = -1;
+        textarea.focus();
+    }
+
+    function getCurrentMention() {
+        var pos = textarea.selectionStart;
+        var text = textarea.value.substring(0, pos);
+
+        // Find the start of current word (after last whitespace or start)
+        var wordStart = 0;
+        for (var i = text.length - 1; i >= 0; i--) {
+            if (/\s/.test(text[i])) {
+                wordStart = i + 1;
+                break;
+            }
+        }
+
+        // Check if current word starts with @
+        if (text[wordStart] !== '@') return null;
+
+        // Everything after @ is the query
+        var query = text.substring(wordStart + 1);
+        return { start: wordStart, query: query };
+    }
+
+    textarea.addEventListener('input', function() {
+        var mention = getCurrentMention();
+        if (!mention) {
+            dropdown.classList.remove('active');
+            mentionStart = -1;
+            return;
+        }
+        mentionStart = mention.start;
+        var query = mention.query.toLowerCase();
+        var filtered = mentionTargets.filter(function(name) {
+            return name.toLowerCase().indexOf(query) === 0;
+        });
+        selectedIndex = filtered.length > 0 ? 0 : -1;
+        showDropdown(filtered, query);
+    });
+
+    textarea.addEventListener('keydown', function(e) {
+        if (!dropdown.classList.contains('active')) return;
+        var items = dropdown.querySelectorAll('.mention-item');
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            selectedIndex = Math.min(selectedIndex + 1, items.length - 1);
+            items.forEach(function(it, i) { it.classList.toggle('selected', i === selectedIndex); });
+            if (items[selectedIndex]) items[selectedIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            selectedIndex = Math.max(selectedIndex - 1, 0);
+            items.forEach(function(it, i) { it.classList.toggle('selected', i === selectedIndex); });
+            if (items[selectedIndex]) items[selectedIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter' || e.key === 'Tab') {
+            if (selectedIndex >= 0 && items[selectedIndex]) {
+                e.preventDefault();
+                var name = items[selectedIndex].textContent.substring(1);
+                selectMention(name);
+            }
+        } else if (e.key === 'Escape') {
+            dropdown.classList.remove('active');
+            mentionStart = -1;
+        }
+    });
+
+    textarea.addEventListener('blur', function() {
+        setTimeout(function() { dropdown.classList.remove('active'); }, 150);
+    });
+})();
+</script>
+
+        
+    </body>
+</html>

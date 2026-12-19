@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://crackmes.one" />
+        <meta property="og:title" content="ezloom's really easy"/>
+        <meta property="og:image" content="/static/favicons/crackmes-logo.png"/>
+        <meta name="theme-color" content="#9acc14">
+        <link rel="icon" type="image/x-icon" href="/static/favicons/crackmes-logo.png">
+        <link rel="stylesheet" href="/static/css/spectre.min.css">
+        <link rel="stylesheet" href="/static/css/spectre-exp.min.css">
+        <link rel="stylesheet" href="/static/css/spectre-icons.min.css">
+        <link rel="stylesheet" href="/static/css/custom.css">
+        <script src='https://www.google.com/recaptcha/api.js'></script>
+        <title>ezloom's really easy</title>
+        
+<meta property="og:description" content="Hello guys, this is my first crackme work. I&#39;m going to work on my skills over time while making fun cracks. ;)"/>
+
+    </head>
+    <body>
+        <style>
+            .off-canvas-sidebar.active {
+                transform: translateX(0);
+            }
+            .off-canvas-sidebar.active ~ .off-canvas-overlay {
+                display: block;
+            }
+        </style>
+        <script>
+            function toggleSidebar(id) {
+                var sidebar = document.getElementById(id);
+                if (sidebar) sidebar.classList.add('active');
+            }
+            function closeSidebar() {
+                document.querySelectorAll('.off-canvas-sidebar.active').forEach(function(s) {
+                    s.classList.remove('active');
+                });
+                if (window.location.hash) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+            }
+        </script>
+        <header class="navbar hide-xs">
+    <section class="navbar-section">
+        <h2><a href="/" class="title-navbar">crackmes.one</a></h2>
+    </section>
+    <section class="navbar-center">
+        -
+    </section>
+
+    
+
+<section class="navbar-section">
+    <a href="/search" class="btn btn-link">Search</a>
+    <a href="/latest" class="btn btn-link">Latest</a>
+    <a href="/scoreboard" class="btn btn-link">Scoreboard</a>
+    <a href="/faq" class="btn btn-link">Faq</a>
+    <a href="https://discord.gg/2pPV3yq" class="btn btn-link">Discord</a>
+    <a href="https://blog.crackmes.one/" class="btn btn-link" target="_blank">Blog</a>
+    <a href="https://ctf.crackmes.one/" class="btn btn-link" target="_blank" style="color: #9acc14;">CTF</a>
+    <a href="/login" class="btn btn-link">Login</a>
+    <a href="/register" class="btn btn-link">Register</a>
+</section>
+</header>
+<div class="off-canvas show-xs">
+    <h2 class="text-center"><a href="/" class="title-navbar">crackmes.one</a></h2>
+    <a class="off-canvas-toggle btn btn-primary btn-action" href="#" onclick="toggleSidebar('sidebar-id-guest'); return false;">
+        <i class="icon icon-menu"></i>
+    </a>
+
+    <div id="sidebar-id-guest" class="off-canvas-sidebar">
+        <ul class="nav">
+            <li class="nav"><a href="/search" class="btn btn-link">Search</a>
+            <li class="nav"><a href="/latest" class="btn btn-link">Latest</a></li>
+            <li class="nav"><a href="/scoreboard" class="btn btn-link">Scoreboard</a></li>
+            <li class="nav"><a href="/faq" class="btn btn-link">Faq</a></li>
+            <li class="nav"><a href="https://discord.gg/2pPV3yq" class="btn btn-link">Discord</a></li>
+            <li class="nav"><a href="https://blog.crackmes.one/" class="btn btn-link" target="_blank">Blog</a></li>
+            <li class="nav"><a href="https://ctf.crackmes.one/" class="btn btn-link" target="_blank" style="color: #9acc14;">CTF</a></li>
+            <li class="nav"><a href="/login" class="btn btn-link">Login</a></li>
+            <li class="nav"><a href="/register" class="btn btn-link">Register</a></li>
+        </ul>
+    </div>
+    <a class="off-canvas-overlay" href="#" onclick="closeSidebar(); return false;"></a>
+</div>
+
+        
+            
+        
+        
+<script language="javascript" type="text/javascript">
+    function changeTab1(id1, id2) {
+        document.getElementById(id1).style.display = 'none';
+        document.getElementById(id2).style.display = 'block';
+    }
+
+    function revealSpoiler(id) {
+        var hidden = document.getElementById('spoiler-hidden-' + id);
+        var content = document.getElementById('spoiler-content-' + id);
+        if (hidden && content) {
+            hidden.style.display = 'none';
+            content.style.display = 'inline';
+        }
+    }
+
+    function revealAllSpoilers() {
+        document.querySelectorAll('.spoiler-hidden').forEach(function(el) {
+            el.style.display = 'none';
+        });
+        document.querySelectorAll('[id^="spoiler-content-"]').forEach(function(el) {
+            el.style.display = 'inline';
+        });
+        var btn = document.getElementById('reveal-all-spoilers-btn');
+        if (btn) btn.style.display = 'none';
+    }
+
+    function openModal(id) {
+        var modal = document.getElementById(id);
+        if (modal) {
+            modal.classList.add('active');
+            // The label request dialog keeps no draft between opens: always start
+            // from the crackme's current labels (discard any browser-restored state).
+            if (id === 'modal-labels' && window.resetLabelRequestForm) window.resetLabelRequestForm();
+            var input = modal.querySelector('textarea, input:not([type="hidden"])');
+            if (input) setTimeout(function() { input.focus(); }, 100);
+        }
+    }
+
+    function closeModal() {
+        document.querySelectorAll('.modal.active').forEach(function(m) {
+            m.classList.remove('active');
+        });
+        if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+    }
+
+    // Support direct links with hash (e.g., #modal-comment)
+    document.addEventListener('DOMContentLoaded', function() {
+        var hash = window.location.hash;
+        if (hash && hash.length > 1) {
+            var modalId = hash.substring(1);
+            var modal = document.getElementById(modalId);
+            if (modal && modal.classList.contains('modal')) {
+                openModal(modalId);
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+    });
+</script>
+<style>
+    .spoiler-hidden {
+        background-color: #333;
+        color: #333;
+        padding: 2px 8px;
+        border-radius: 3px;
+        cursor: pointer;
+        user-select: none;
+    }
+    .spoiler-hidden:hover {
+        background-color: #555;
+    }
+    /* @mention autocomplete styles */
+    .mention-dropdown {
+        position: absolute;
+        background: #2a2a2a;
+        border: 1px solid #444;
+        border-radius: 4px;
+        max-height: 150px;
+        overflow-y: auto;
+        z-index: 1000;
+        display: none;
+        min-width: 120px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .mention-dropdown.active {
+        display: block;
+    }
+    .mention-item {
+        padding: 6px 10px;
+        cursor: pointer;
+        color: #ddd;
+    }
+    .mention-item:hover,
+    .mention-item.selected {
+        background: #3a3a3a;
+        color: #fff;
+    }
+    .modal.active {
+        display: flex;
+    }
+    .label-help {
+        display: inline-block;
+        width: 1.1rem;
+        height: 1.1rem;
+        line-height: 1.1rem;
+        text-align: center;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        font-size: 0.7rem;
+        font-weight: bold;
+        margin-left: 4px;
+        text-decoration: none;
+    }
+    .chip.label-chip {
+        background: #9acc14;
+        color: #fff;
+        cursor: pointer;
+        font-size: 95%;
+        height: auto;
+        padding: .25rem .5rem;
+        margin: .15rem .15rem;
+    }
+    .chip.label-chip:hover,
+    .chip.label-chip:focus {
+        background: #86b310;
+        color: #fff;
+        text-decoration: none;
+    }
+</style>
+<div class="container grid-lg wrapper">
+    <h3><a href="/user/ezloom">ezloom</a>'s really easy</h3>
+    <div class="columns panel-background">
+        <div class="column col-3">
+            <p>Author:<br> <a href="/user/ezloom">ezloom</a></p>
+        </div>
+        <div class="column col-3">
+            <p>Language:<br> C/C++</p>
+        </div>
+        <div class="column col-3">
+            <p>Upload:<br> 2025-11-21 03:15</p>
+        </div>
+        <div class="column col-3" style="padding-right: 0rem; text-align: right;">
+            
+            <a href="/download/crackme/691fd9362d267f28f69b7f89" class="btn active btn-lg btn-download" title="Password: crackmes.one">Download</a>
+        </div>
+
+        <div class="column col-3">
+            <p>Platform:<br>
+            Unix/linux etc.</p>
+        </div>
+        <div class="column col-3">
+            
+            <p>Difficulty:<br> 1.0
+            
+            
+        </div>
+        <div class="column col-3">
+            <p>Quality:<br> 4.6
+            
+        </div>
+        <div class="column col-3">
+            <p>Arch:<br> x86-64</p>
+        </div>
+
+        <div class="column col-3">
+            <p>Downloads:<br> 2902</p>
+        </div>
+        <div class="column col-3">
+            <p>Size:<br> 15.77 KB</p>
+        </div>
+        <div class="column col-3">
+            
+            <p>Writeups:<br> 19</p>
+            
+        </div>
+        <div class="column col-3">
+            
+            <p>Comments:<br> 32</p>
+            
+        </div>
+        <div class="column col-12">
+            <div class="divider"></div>
+        </div>
+
+        <div class="column col-12">
+            <p><b>Description</b></p>
+            <p><span style="white-space: pre-line">Hello guys, this is my first crackme work. I&#39;m going to work on my skills over time while making fun cracks. ;)</span></p>
+            <div class="divider"></div>
+        </div>
+
+        
+
+        
+        <div class="column col-12">
+            <p>
+                <b>Labels</b>
+                <a href="#" class="label-help" title="What are these labels?"
+                   onclick="var b=document.getElementById('labels-help-info'); b.style.display = (b.style.display==='block')?'none':'block'; return false;">?</a>
+            </p>
+            <div id="labels-help-info" style="display:none; font-size: 0.8rem; margin-bottom: 8px; max-width: 640px;" class="text-gray">
+                Labels describe the anti-analysis / obfuscation techniques a crackme uses. Newer crackmes are labeled by
+                their authors on submission. Many older crackmes were labeled automatically by an AI reading their
+                write-ups &amp; comments (the
+                <a href="https://github.com/crackmesone/crackmes-re-dataset" target="_blank" rel="noopener">crackmes-RE dataset</a>), so those labels
+                may be inaccurate or incomplete &mdash; you can request a change.
+                
+                <div style="margin-top: 6px;">
+                    <a href="/login">Log in</a> to request a label change.
+                </div>
+                
+            </div>
+            <div>
+                
+                <span class="text-gray">No labels yet.</span>
+                
+            </div>
+            <div class="divider"></div>
+        </div>
+        
+
+        <div class="column col-4" style="margin-bottom:20px;">
+            <ul class="tab tab-block" style="border-bottom: .05rem solid transparent;">
+                
+                <li class="tab-item">
+                    <a onclick="changeTab1('solutions', 'comments')">Comments (32)</a>
+                </li>
+                <li class="tab-item">
+                    <a onclick="changeTab1('comments', 'solutions')">Writeups (19)</a>
+                </li>
+                
+            </ul>
+        </div>
+
+        
+        <div class="column col-12" id="comments" style="display:none">
+            
+            <p>You must be logged in to post a comment</p>
+            
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/spitfire">spitfire</a> on 2025-11-23 20:42:
+                
+                <span id="spoiler-hidden-692371a82d267f28f69b8032" class="spoiler-hidden" onclick="revealSpoiler('692371a82d267f28f69b8032')">[Click to reveal]</span><span id="spoiler-content-692371a82d267f28f69b8032" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Moineau541">Moineau541</a> on 2025-11-23 21:41:
+                <span style="white-space: pre-line">I love icecream too</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/00bf">00bf</a> on 2025-11-24 23:32:
+                <span style="white-space: pre-line">string(s) are helpful if you don&#39;t know where to start.</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/HULUMULU00000">HULUMULU00000</a> on 2025-11-26 08:58:
+                
+                <span id="spoiler-hidden-6926c1332d267f28f69b80f2" class="spoiler-hidden" onclick="revealSpoiler('6926c1332d267f28f69b80f2')">[Click to reveal]</span><span id="spoiler-content-6926c1332d267f28f69b80f2" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Ikhsan">Ikhsan</a> on 2025-11-26 15:33:
+                
+                <span id="spoiler-hidden-69271db62d267f28f69b8111" class="spoiler-hidden" onclick="revealSpoiler('69271db62d267f28f69b8111')">[Click to reveal]</span><span id="spoiler-content-69271db62d267f28f69b8111" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/CC0v0">CC0v0</a> on 2025-11-28 12:08:
+                <span style="white-space: pre-line">I love ice cream too!</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/yvz">yvz</a> on 2025-12-05 08:50:
+                
+                <span id="spoiler-hidden-69329cce2d267f28f69b8323" class="spoiler-hidden" onclick="revealSpoiler('69329cce2d267f28f69b8323')">[Click to reveal]</span><span id="spoiler-content-69329cce2d267f28f69b8323" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/T4w7eed">T4w7eed</a> on 2025-12-08 20:59:
+                
+                <span id="spoiler-hidden-69373c302d267f28f69b841a" class="spoiler-hidden" onclick="revealSpoiler('69373c302d267f28f69b841a')">[Click to reveal]</span><span id="spoiler-content-69373c302d267f28f69b841a" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/yatanim">yatanim</a> on 2025-12-09 14:18:
+                
+                <span id="spoiler-hidden-69382fb42d267f28f69b8446" class="spoiler-hidden" onclick="revealSpoiler('69382fb42d267f28f69b8446')">[Click to reveal]</span><span id="spoiler-content-69382fb42d267f28f69b8446" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/momospc">momospc</a> on 2025-12-16 17:36:
+                <span style="white-space: pre-line">fun rabbit hole, had to spend some time ensuring myself that there is no other success message or strcmp(). Hard coded pass is too ez </span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/0xN0V4">0xN0V4</a> on 2025-12-23 15:06:
+                
+                <span id="spoiler-hidden-694aaff90c16072f40f5a367" class="spoiler-hidden" onclick="revealSpoiler('694aaff90c16072f40f5a367')">[Click to reveal]</span><span id="spoiler-content-694aaff90c16072f40f5a367" style="display: none; white-space: pre-line">i find the password &#34;iloveicecream&#34; just strings linux command</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/AdittaDas3">AdittaDas3</a> on 2025-12-29 15:04:
+                
+                <span id="spoiler-hidden-69529864044ecfaf9923f9e5" class="spoiler-hidden" onclick="revealSpoiler('69529864044ecfaf9923f9e5')">[Click to reveal]</span><span id="spoiler-content-69529864044ecfaf9923f9e5" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/0x0002">0x0002</a> on 2026-01-01 13:49:
+                <span style="white-space: pre-line">i think its a wonderful starting point to learn 
+great work 
+</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/vpinti">vpinti</a> on 2026-01-01 22:32:
+                
+                <span id="spoiler-hidden-6956f5ff218947eea4f3a112" class="spoiler-hidden" onclick="revealSpoiler('6956f5ff218947eea4f3a112')">[Click to reveal]</span><span id="spoiler-content-6956f5ff218947eea4f3a112" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/noobee80">noobee80</a> on 2026-01-13 20:46:
+                <span style="white-space: pre-line">yeah, my first crackme. was easy enough to keep going on further crackmes ;)</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/zwzodo">zwzodo</a> on 2026-01-22 11:51:
+                <span style="white-space: pre-line">ez</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/citizen">citizen</a> on 2026-01-29 02:11:
+                
+                <span id="spoiler-hidden-697ac1cd977274421cc11192" class="spoiler-hidden" onclick="revealSpoiler('697ac1cd977274421cc11192')">[Click to reveal]</span><span id="spoiler-content-697ac1cd977274421cc11192" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Entity08">Entity08</a> on 2026-02-15 08:22:
+                <span style="white-space: pre-line">I love ice cream too!</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/Sanemy">Sanemy</a> on 2026-03-18 15:54:
+                <span style="white-space: pre-line">iloveicecream
+</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/George94">George94</a> on 2026-04-01 13:06:
+                
+                <span id="spoiler-hidden-69cd186d6793d479be018f21" class="spoiler-hidden" onclick="revealSpoiler('69cd186d6793d479be018f21')">[Click to reveal]</span><span id="spoiler-content-69cd186d6793d479be018f21" style="display: none; white-space: pre-line">Much fun for beginners pw: iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/whatevenisapointer">whatevenisapointer</a> on 2026-04-04 14:55:
+                
+                <span id="spoiler-hidden-69d1267ef2d49d8512f64c4f" class="spoiler-hidden" onclick="revealSpoiler('69d1267ef2d49d8512f64c4f')">[Click to reveal]</span><span id="spoiler-content-69d1267ef2d49d8512f64c4f" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/artymmmm">artymmmm</a> on 2026-04-08 14:16:
+                <span style="white-space: pre-line">done</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/leizi999">leizi999</a> on 2026-05-13 09:34:
+                <span style="white-space: pre-line">int __fastcall main(int argc, const char **argv, const char **envp)
+{
+  char s1[56]; // [rsp+0h] [rbp-40h] BYREF
+  unsigned __int64 v5; // [rsp+38h] [rbp-8h]
+
+  v5 = __readfsqword(0x28u);
+  printf(&#34;Enter password: &#34;);
+  __isoc99_scanf(&#34;%41s&#34;, s1);
+  if ( !strcmp(s1, &#34;iloveicecream&#34;) )
+    puts(&#34;I love ice cream too!&#34;);
+  else
+    puts(&#34;Wrong try again.&#34;);
+  return 0;
+}</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/n0ct3m">n0ct3m</a> on 2026-05-14 19:19:
+                
+                <span id="spoiler-hidden-6a0620438fab7bbca2730195" class="spoiler-hidden" onclick="revealSpoiler('6a0620438fab7bbca2730195')">[Click to reveal]</span><span id="spoiler-content-6a0620438fab7bbca2730195" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/cyber0123456789">cyber0123456789</a> on 2026-06-19 12:18:
+                <span style="white-space: pre-line">[0x000011c9]&amp;gt; pdf
+; ICOD XREF from entry0 @ 0x10f8(r)
+┌ 159: int main (int argc, char **argv, char **envp);
+│ afv: vars(2:sp[0x10..0x48])
+│           0x000011c9      f30f1efa       endbr64
+│           0x000011cd      55             push rbp
+│           0x000011ce      4889e5         mov rbp, rsp
+│           0x000011d1      4883ec40       sub rsp, 0x40
+│           0x000011d5      64488b0425..   mov rax, qword fs:[0x28]
+│           0x000011de      488945f8       mov qword [canary], rax
+│           0x000011e2      31c0           xor eax, eax
+│           0x000011e4      488d05190e..   lea rax, str.Enter_password: ; 0x2004 ; &#34;Enter password: &#34;
+│           0x000011eb      4889c7         mov rdi, rax                ; const char *format
+│           0x000011ee      b800000000     mov eax, 0
+│           0x000011f3      e8b8feffff     call sym.imp.printf         ; int printf(const char *format)
+│           0x000011f8      488d45c0       lea rax, [s1]
+│           0x000011fc      4889c6         mov rsi, rax
+│           0x000011ff      488d050f0e..   lea rax, str._41s           ; 0x2015 ; &#34;%41s&#34;
+│           0x00001206      4889c7         mov rdi, rax                ; const char *format
+│           0x00001209      b800000000     mov eax, 0
+│           0x0000120e      e8bdfeffff     call sym.imp.__isoc99_scanf ; int scanf(const char *format)
+│           0x00001213      488d45c0       lea rax, [s1]
+│           0x00001217      488d15fc0d..   lea rdx, str.iloveicecream  ; 0x201a ; &#34;iloveicecream&#34;
+│           0x0000121e      4889d6         mov rsi, rdx                ; const char *s2
+│           0x00001221      4889c7         mov rdi, rax                ; const char *s1
+│           0x00001224      e897feffff     call sym.imp.strcmp         ; int strcmp(const char *s1, const char *s2)
+│           0x00001229      85c0           test eax, eax
+│       ┌─&amp;lt; 0x0000122b      7511           jne 0x123e
+│       │   0x0000122d      488d05f40d..   lea rax, str.I_love_ice_cream_too_ ; 0x2028 ; &#34;I love ice cream too!&#34;
+│       │   0x00001234      4889c7         mov rdi, rax                ; const char *s
+│       │   0x00001237      e854feffff     call sym.imp.puts           ; int puts(const char *s)
+│      ┌──&amp;lt; 0x0000123c      eb0f           jmp 0x124d
+│      ││   ; CODE XREF from main @ 0x122b(x)
+│      │└─&amp;gt; 0x0000123e      488d05f90d..   lea rax, str.Wrong_try_again. ; 0x203e ; &#34;Wrong try again.&#34;
+│      │    0x00001245      4889c7         mov rdi, rax                ; const char *s
+│      │    0x00001248      e843feffff     call sym.imp.puts           ; int puts(const char *s)
+│      │    ; CODE XREF from main @ 0x123c(x)
+│      └──&amp;gt; 0x0000124d      b800000000     mov eax, 0
+│           0x00001252      488b55f8       mov rdx, qword [canary]
+│           0x00001256      64482b1425..   sub rdx, qword fs:[0x28]
+│       ┌─&amp;lt; 0x0000125f      7405           je 0x1266
+│       │   0x00001261      e83afeffff     call sym.imp.__stack_chk_fail ; void __stack_chk_fail(void)
+│       │   ; CODE XREF from main @ 0x125f(x)
+│       └─&amp;gt; 0x00001266      c9             leave
+└           0x00001267      c3             ret
+[0x000011c9]&amp;gt;</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/dgjvbgfyrdgfydjgv">dgjvbgfyrdgfydjgv</a> on 2026-07-13 06:11:
+                
+                <span id="spoiler-hidden-6a54817c0b25d281a6568909" class="spoiler-hidden" onclick="revealSpoiler('6a54817c0b25d281a6568909')">[Click to reveal]</span><span id="spoiler-content-6a54817c0b25d281a6568909" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/theboogyman">theboogyman</a> on 2026-07-20 15:30:
+                
+                <span id="spoiler-hidden-6a5e3f184b6c495271ddadec" class="spoiler-hidden" onclick="revealSpoiler('6a5e3f184b6c495271ddadec')">[Click to reveal]</span><span id="spoiler-content-6a5e3f184b6c495271ddadec" style="display: none; white-space: pre-line">iloveicecream
+</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/0xTh3B00Gym4n">0xTh3B00Gym4n</a> on 2026-07-21 02:54:
+                
+                <span id="spoiler-hidden-6a5edf6c6452397c5bf8effd" class="spoiler-hidden" onclick="revealSpoiler('6a5edf6c6452397c5bf8effd')">[Click to reveal]</span><span id="spoiler-content-6a5edf6c6452397c5bf8effd" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/kunteynir228">kunteynir228</a> on 2026-09-15 11:36:
+                
+                <span id="spoiler-hidden-6aa92da748cda5a2aaa3ddd3" class="spoiler-hidden" onclick="revealSpoiler('6aa92da748cda5a2aaa3ddd3')">[Click to reveal]</span><span id="spoiler-content-6aa92da748cda5a2aaa3ddd3" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/m4nu4l">m4nu4l</a> on 2026-10-18 09:45:
+                
+                <span id="spoiler-hidden-6ad4951c4b6d53e8802ece74" class="spoiler-hidden" onclick="revealSpoiler('6ad4951c4b6d53e8802ece74')">[Click to reveal]</span><span id="spoiler-content-6ad4951c4b6d53e8802ece74" style="display: none; white-space: pre-line">└─$ ltrace ./simp-password
+printf(&#34;Enter password: &#34;)                                                  = 16
+__isoc99_scanf(0x6454a831a015, 0x7fffb8fbb650, 0, 0Enter password: hello
+)                        = 1
+strcmp(&#34;hello&#34;, &#34;iloveicecream&#34;)                                            = -1
+puts(&#34;Wrong try again.&#34;Wrong try again.
+)                                                    = 17
++++ exited (status 0) +++
+
+password is - iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/rizalm69">rizalm69</a> on 2026-11-17 10:45:
+                
+                <span id="spoiler-hidden-6afc3037c0ad374eab081941" class="spoiler-hidden" onclick="revealSpoiler('6afc3037c0ad374eab081941')">[Click to reveal]</span><span id="spoiler-content-6afc3037c0ad374eab081941" style="display: none; white-space: pre-line">iloveicecream</span>
+            </div>
+            
+            <div style="margin-bottom: 1em;">
+                
+                <a href="/user/frooty">frooty</a> on 2026-11-19 17:47:
+                
+                <span id="spoiler-hidden-6aff36435fa39ab0d4ac256b" class="spoiler-hidden" onclick="revealSpoiler('6aff36435fa39ab0d4ac256b')">[Click to reveal]</span><span id="spoiler-content-6aff36435fa39ab0d4ac256b" style="display: none; white-space: pre-line">&#34;iloveicecream&#34;, thanks :)</span>
+            </div>
+            
+            
+            
+            <div id="reveal-all-spoilers-btn" style="text-align: center; margin-top: 0.5em;">
+                <a href="#" onclick="revealAllSpoilers(); return false;" class="text-gray" style="font-size: 0.8em;">Show all spoilers</a>
+            </div>
+            
+        </div>
+        <div class="column col-12" id="solutions" style="display:none">
+            
+            <p>You must be logged in to submit a writeup</p>
+            
+            <div class="columns">
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/DanCh">DanCh</a> on 2025-11-23 18:38:<br/><span style="white-space: pre-line">really easy</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/692354a12d267f28f69b8021">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/omarafal">omarafal</a> on 2025-11-25 23:27:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/69263b662d267f28f69b80df">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/MaxVi">MaxVi</a> on 2025-11-30 13:28:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/692c46952d267f28f69b8216">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/xtr0nix">xtr0nix</a> on 2025-12-05 13:02:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6932d7d12d267f28f69b8333">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/0xDuB">0xDuB</a> on 2025-12-23 22:42:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/694b1ad80c16072f40f5a38b">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/tkhnnh">tkhnnh</a> on 2026-01-10 07:45:<br/><span style="white-space: pre-line">A beginner-friendly guide </span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/69620398b294d878dffde2c8">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/thegingeravenger">thegingeravenger</a> on 2026-01-27 22:01:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/697935cabb1262ab4f31164d">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/Adriik">Adriik</a> on 2026-01-29 15:07:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/697b77b232fcb81e1bd00574">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/kefir_absorber">kefir_absorber</a> on 2026-02-11 18:43:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/698ccdbc3eb49a23d3417755">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/Alstor21">Alstor21</a> on 2026-02-12 23:30:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/698e62a03eb49a23d341777e">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/dantebr">dantebr</a> on 2026-03-11 18:03:<br/><span style="white-space: pre-line">How to pass manual</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/69b1ae8149fa49a2a2602110">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/kvv">kvv</a> on 2026-03-14 08:06:<br/><span style="white-space: pre-line">Direct compare against plaintext in .rodata; runtime verification included in the markdown.</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/69b5170bf2d49d8512f64a0b">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/jayzxcv">jayzxcv</a> on 2026-05-04 22:30:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/69f91df93fba64e45dcea9b6">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/Harpogma">Harpogma</a> on 2026-08-14 09:23:<br/><span style="white-space: pre-line">I used the CLI strings</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6a7ede8805a9e80a907243b1">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/lyck">lyck</a> on 2026-08-24 22:17:<br/><span style="white-space: pre-line">Ghildra solution</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6a8cc2facab6678aefe9dacc">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/mmihnea">mmihnea</a> on 2026-08-30 08:28:<br/><span style="white-space: pre-line">Static Analysis with Ghidra</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6a93e99e585e8875bcbebdeb">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/adr3n68">adr3n68</a> on 2026-09-10 20:03:<br/><span style="white-space: pre-line">Extracting strings &amp;amp; intercepting stdlib calls</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6aa30d13585e8875bcbebf5c">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/vetementsvmnts">vetementsvmnts</a> on 2026-09-14 18:09:<br/><span style="white-space: pre-line"></span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6aa83874585e8875bcbebfbd">View</a>
+                </div>
+                
+                <div class="column col-9">
+                    <p>Solution by <a href="/user/Glitch_Baby">Glitch_Baby</a> on 2026-10-02 16:24:<br/><span style="white-space: pre-line">Did static analysis</span></p>
+                </div>
+                <div class="column col-3">
+                    <a href="/solution/6abfdaa2cdee6e086a173572">View</a>
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+
+    
+    <div class="modal" id="modal-comment">
+        <a href="#" onclick="closeModal(); return false;" class="modal-overlay" aria-label="Close"></a>
+        <div class="modal-container">
+            <div class="modal-header">
+                <a href="#" onclick="closeModal(); return false;" class="btn btn-clear float-right" aria-label="Close"></a>
+                <div class="modal-title h5">Write a comment</div>
+            </div>
+            <div class="modal-body">
+                <div class="content">
+                    <p>Share how awesome the crackme was or where you struggle to finish it! Stay polite and do not spoil the solution/flag!</p>
+                    <p>Please keep the comments section English-only.</p>
+                    <form action="/comment/691fd9362d267f28f69b7f89" method="post">
+                        <input type="hidden" name="csrf_token" value="IjhmY2RiZjc3YTg2NDE1NzE3ZDI2NjJjYzJhMjM3MjJhM2E2ZmVmYjki.ax7jRA.bxK_Dl2E3AJpAwGq88R6t9Z_dRY">
+                        <div style="position: relative;">
+                            <textarea name="comment" id="comment" placeholder="Leave a comment... use @username to mention others" style="width: 100%;" rows="5"></textarea>
+                            <div id="mention-dropdown" class="mention-dropdown"></div>
+                        </div>
+                        <label class="form-checkbox" style="margin-top: 10px;">
+                            <input type="checkbox" name="spoiler">
+                            <i class="form-icon"></i> Mark as spoiler (hides content until clicked)
+                        </label>
+                        <input type="submit" class="btn active float-right" value="Post a comment">
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    
+    <div class="modal" id="rate-diff">
+        <a href="#" onclick="closeModal(); return false;" class="modal-overlay" aria-label="Close"></a>
+        <div class="modal-container">
+            <div class="modal-header">
+                <a href="#" onclick="closeModal(); return false;" class="btn btn-clear float-right" aria-label="Close"></a>
+                <div class="modal-title h5">Rate the difficulty</div>
+            </div>
+            <div class="modal-body">
+                <div class="content">
+                    <p>How would you rate the difficulty of this crackme ?</p>
+                    <form action="/crackme/rate-diff/691fd9362d267f28f69b7f89" method="post">
+                        <input type="hidden" name="csrf_token" value="IjhmY2RiZjc3YTg2NDE1NzE3ZDI2NjJjYzJhMjM3MjJhM2E2ZmVmYjki.ax7jRA.bxK_Dl2E3AJpAwGq88R6t9Z_dRY">
+                        <select class="form-select" id="difficulty" name="difficulty" multiple="">
+                            <option value="1">1. Very Easy</option>
+                            <option value="2">2. Easy</option>
+                            <option value="3">3. Medium</option>
+                            <option value="4">4. Hard</option>
+                            <option value="5">5. Very Hard</option>
+                            <option value="6">6. Insane</option>
+                        </select>
+                        <input type="submit" class="btn active float-right" value="Rate!">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+
+<div class="modal" id="rate-qual">
+    <a href="#" onclick="closeModal(); return false;" class="modal-overlay" aria-label="Close"></a>
+    <div class="modal-container">
+        <div class="modal-header">
+            <a href="#" onclick="closeModal(); return false;" class="btn btn-clear float-right" aria-label="Close"></a>
+            <div class="modal-title h5">Rate the quality</div>
+        </div>
+        <div class="modal-body">
+            <div class="content">
+                <p>How would you rate the quality of this crackme ?</p>
+                <form action="/crackme/rate-qual/691fd9362d267f28f69b7f89" method="post">
+                    <input type="hidden" name="csrf_token" value="IjhmY2RiZjc3YTg2NDE1NzE3ZDI2NjJjYzJhMjM3MjJhM2E2ZmVmYjki.ax7jRA.bxK_Dl2E3AJpAwGq88R6t9Z_dRY">
+                    <select class="form-select" id="quality" name="quality" multiple="">
+                        <option value="1">1. Very bad</option>
+                        <option value="2">2. Bad</option>
+                        <option value="3">3. Medium</option>
+                        <option value="4">4. Good</option>
+                        <option value="5">5. Very good</option>
+                        <option value="6">6. Excellent</option>
+                    </select>
+                    <input type="submit" class="btn active float-right" value="Rate!">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+
+<footer class="container grid-lg wrapper" style="margin-top: 30px; text-align: center;">
+    <p>&copy; 2026 crackmes.one</p>
+</footer>
+
+<script>
+(function() {
+    var mentionTargets = ["00bf", "0x0002", "0xDuB", "0xN0V4", "0xTh3B00Gym4n", "AdittaDas3", "Adriik", "Alstor21", "CC0v0", "DanCh", "Entity08", "George94", "Glitch_Baby", "HULUMULU00000", "Harpogma", "Ikhsan", "MaxVi", "Moineau541", "Sanemy", "T4w7eed", "adr3n68", "artymmmm", "citizen", "cyber0123456789", "dantebr", "dgjvbgfyrdgfydjgv", "ezloom", "frooty", "jayzxcv", "kefir_absorber", "kunteynir228", "kvv", "leizi999", "lyck", "m4nu4l", "mmihnea", "momospc", "n0ct3m", "noobee80", "omarafal", "rizalm69", "spitfire", "theboogyman", "thegingeravenger", "tkhnnh", "vetementsvmnts", "vpinti", "whatevenisapointer", "xtr0nix", "yatanim", "yvz", "zwzodo"];
+    var currentUser = null;
+    // Filter out current user from mention targets (can't mention yourself)
+    if (currentUser) {
+        mentionTargets = mentionTargets.filter(function(name) {
+            return name !== currentUser;
+        });
+    }
+    var textarea = document.getElementById('comment');
+    var dropdown = document.getElementById('mention-dropdown');
+    if (!textarea || !dropdown || mentionTargets.length === 0) return;
+
+    var selectedIndex = -1;
+    var mentionStart = -1;
+
+    function getCaretCoordinates(element, position) {
+        var div = document.createElement('div');
+        var style = getComputedStyle(element);
+        for (var prop of ['fontFamily', 'fontSize', 'fontWeight', 'wordWrap', 'whiteSpace', 'borderLeftWidth', 'borderTopWidth', 'paddingLeft', 'paddingTop', 'lineHeight']) {
+            div.style[prop] = style[prop];
+        }
+        div.style.position = 'absolute';
+        div.style.visibility = 'hidden';
+        div.style.whiteSpace = 'pre-wrap';
+        div.style.width = element.offsetWidth + 'px';
+        var text = element.value.substring(0, position);
+        div.textContent = text;
+        var span = document.createElement('span');
+        span.textContent = '|';
+        div.appendChild(span);
+        document.body.appendChild(div);
+        var coords = { top: span.offsetTop, left: span.offsetLeft };
+        document.body.removeChild(div);
+        return coords;
+    }
+
+    function showDropdown(filtered, query) {
+        if (filtered.length === 0) {
+            dropdown.classList.remove('active');
+            return;
+        }
+        dropdown.innerHTML = '';
+        filtered.forEach(function(name, i) {
+            var item = document.createElement('div');
+            item.className = 'mention-item' + (i === selectedIndex ? ' selected' : '');
+            item.textContent = '@' + name;
+            item.addEventListener('mousedown', function(e) {
+                e.preventDefault();
+                selectMention(name);
+            });
+            dropdown.appendChild(item);
+        });
+        var coords = getCaretCoordinates(textarea, mentionStart);
+        dropdown.style.top = (coords.top + 20) + 'px';
+        dropdown.style.left = coords.left + 'px';
+        dropdown.classList.add('active');
+    }
+
+    function selectMention(name) {
+        var before = textarea.value.substring(0, mentionStart);
+        var after = textarea.value.substring(textarea.selectionStart);
+        textarea.value = before + '@' + name + ' ' + after;
+        var newPos = mentionStart + name.length + 2;
+        textarea.setSelectionRange(newPos, newPos);
+        dropdown.classList.remove('active');
+        mentionStart = -1;
+        selectedIndex = -1;
+        textarea.focus();
+    }
+
+    function getCurrentMention() {
+        var pos = textarea.selectionStart;
+        var text = textarea.value.substring(0, pos);
+
+        // Find the start of current word (after last whitespace or start)
+        var wordStart = 0;
+        for (var i = text.length - 1; i >= 0; i--) {
+            if (/\s/.test(text[i])) {
+                wordStart = i + 1;
+                break;
+            }
+        }
+
+        // Check if current word starts with @
+        if (text[wordStart] !== '@') return null;
+
+        // Everything after @ is the query
+        var query = text.substring(wordStart + 1);
+        return { start: wordStart, query: query };
+    }
+
+    textarea.addEventListener('input', function() {
+        var mention = getCurrentMention();
+        if (!mention) {
+            dropdown.classList.remove('active');
+            mentionStart = -1;
+            return;
+        }
+        mentionStart = mention.start;
+        var query = mention.query.toLowerCase();
+        var filtered = mentionTargets.filter(function(name) {
+            return name.toLowerCase().indexOf(query) === 0;
+        });
+        selectedIndex = filtered.length > 0 ? 0 : -1;
+        showDropdown(filtered, query);
+    });
+
+    textarea.addEventListener('keydown', function(e) {
+        if (!dropdown.classList.contains('active')) return;
+        var items = dropdown.querySelectorAll('.mention-item');
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            selectedIndex = Math.min(selectedIndex + 1, items.length - 1);
+            items.forEach(function(it, i) { it.classList.toggle('selected', i === selectedIndex); });
+            if (items[selectedIndex]) items[selectedIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            selectedIndex = Math.max(selectedIndex - 1, 0);
+            items.forEach(function(it, i) { it.classList.toggle('selected', i === selectedIndex); });
+            if (items[selectedIndex]) items[selectedIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter' || e.key === 'Tab') {
+            if (selectedIndex >= 0 && items[selectedIndex]) {
+                e.preventDefault();
+                var name = items[selectedIndex].textContent.substring(1);
+                selectMention(name);
+            }
+        } else if (e.key === 'Escape') {
+            dropdown.classList.remove('active');
+            mentionStart = -1;
+        }
+    });
+
+    textarea.addEventListener('blur', function() {
+        setTimeout(function() { dropdown.classList.remove('active'); }, 150);
+    });
+})();
+</script>
+
+        
+    </body>
+</html>
